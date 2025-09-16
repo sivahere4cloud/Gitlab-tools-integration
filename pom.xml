@@ -12,12 +12,11 @@
         <maven.compiler.source>11</maven.compiler.source>
         <maven.compiler.target>11</maven.compiler.target>
         <sonar.qualitygate.wait>true</sonar.qualitygate.wait>
-    </properties>
-    <properties>
         <sonar.projectKey>tools-integration-group_tools-integration_AZlUA0GzIcE0AgC5KJFE</sonar.projectKey>
         <sonar.projectName>tools-integration</sonar.projectName>
         <sonar.qualitygate.wait>true</sonar.qualitygate.wait>
     </properties>
+ 
 
     <dependencies>
         <dependency>
