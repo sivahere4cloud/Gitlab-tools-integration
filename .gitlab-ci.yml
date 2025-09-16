@@ -136,4 +136,6 @@ terrform-stage:
       - files
       - tools
     script:
-      - terraform -v
+      - terraform init
+      - terraform plan
+      - terraform apply 
