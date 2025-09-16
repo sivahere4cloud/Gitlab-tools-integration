@@ -37,7 +37,16 @@ maven-pack-job:
       - tools
     script:
           - mvn deploy -s ci_settings.xml
-
+docker-job:
+    stage: docker-build
+    tags:
+      - ec2
+      - files
+      - tools
+    script:
+          - docker build -t sivahere/gitlab:{PROJECT_ID} .
+          - echo "$DOCKER_PASSWORD" | docker login -u "$DOCKER_USERNAME" --password-stdin
+          - docker push sivahere/gitlab:$PROJECT_ID
 
 
  
