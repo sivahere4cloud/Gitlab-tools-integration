@@ -9,3 +9,9 @@ variable "ami_id" {
   type        = string
   default     = "ami-0b09ffb6d8b58ca91"
 }
+variable "instance_type" {
+  description = "The type of instance to create."
+  type        = string
+  default= "t2.micro"
+  
+}
