@@ -65,7 +65,7 @@ stages:
       - docker build -t registry.gitlab.com/tools-integration-group/tools-integration .
       - docker push registry.gitlab.com/tools-integration-group/tools-integration
 aws-stage-job:
-    stage: aws-stage+
+    stage: aws-stage
     tags:
       - ec2
       - files
