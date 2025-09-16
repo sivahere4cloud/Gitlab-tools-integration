@@ -33,7 +33,7 @@ maven-test-job:
       access: all
       expire_in: 30 days
 
-maven-pack-job:
+.maven-pack-job:
     stage: package-stage
     tags:
       - ec2
@@ -48,9 +48,11 @@ docker-job:
       - files
       - tools
     script: 
-         - docker build .
-    after_script:
-        - docker images
+             - echo "$DOCKER_PASSWORD" | docker login -u "$DOCKER_USERNAME" --password-stdin
+             - docker build -t sivahere/gitlab:$PROJECT_ID .
+             - docker push sivahere/gitlab:$PROJECT_ID
+
+
 
 
  
