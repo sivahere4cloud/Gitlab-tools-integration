@@ -3,7 +3,7 @@ stages:
   - maven-test
   - package-stage
   - docker-build-stage
-
+  - gitlab-build-push-stage
 maven-comiple:
     stage: maven-build
     tags:
@@ -41,7 +41,7 @@ maven-test-job:
       - tools
     script:
           - mvn deploy -s ci_settings.xml
-docker-job:
+.docker-job:
     stage: docker-build-stage
     tags:
       - ec2
@@ -52,7 +52,14 @@ docker-job:
              - docker build -t sivahere/gitlab:$PROJECT_ID .
              - docker push sivahere/gitlab:$PROJECT_ID
 
-
+gitlab-job:
+    stage: gitlab-build-push-stage
+    tags:
+      - ec2
+      - files
+      - tools
+    script: 
+      
 
 
  
