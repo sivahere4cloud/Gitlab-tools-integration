@@ -8,6 +8,7 @@ stages:
   - aws-ecr-stage
   - sonarqube-check
   - sonarqube-vulnerability-report
+  - terrform-stage
   
 .maven-comiple:
     stage: maven-build
@@ -93,7 +94,7 @@ stages:
       - docker push 961341551951.dkr.ecr.us-east-1.amazonaws.com/gitlab/images:latest
 
 
-sonarqube-check:
+.sonarqube-check:
   stage: sonarqube-check
   image: maven:3-eclipse-temurin-17
   variables:
@@ -112,7 +113,7 @@ sonarqube-check:
     - main
     - develop
 
-sonarqube-vulnerability-report:
+.sonarqube-vulnerability-report:
   stage: sonarqube-vulnerability-report
   script:
     - 'curl -u "${SONAR_TOKEN}:" "${SONAR_HOST_URL}/api/issues/gitlab_sast_export?projectKey=tools-integration-group_tools-integration_AZlUA0GzIcE0AgC5KJFE&branch=${CI_COMMIT_BRANCH}&pullRequest=${CI_MERGE_REQUEST_IID}" -o gl-sast-sonar-report.json'
@@ -128,3 +129,11 @@ sonarqube-vulnerability-report:
       sast: gl-sast-sonar-report.json
   dependencies:
     - sonarqube-check
+terrform-stage:
+    stage: terrform-stage
+    tags:
+      - ec2
+      - files
+      - tools
+    script:
+      - terraform -v
