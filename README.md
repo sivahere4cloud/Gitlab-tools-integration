@@ -21,18 +21,23 @@ This project demonstrates a full-stack DevOps pipeline using GitLab CI/CD to aut
 ---
 
 ## 📁 Project Structure
-tools-integration/ 
-├── .gitlab-ci.yml # GitLab CI/CD pipeline configuration 
-├── Dockerfile # Docker image build instructions 
-├── README.md # Project documentation 
-├── ci_settings.xml # Maven CI settings 
-├── main.tf # Terraform configuration 
-├── pom.xml # Maven build configuration 
-├── variables.tf # Terraform input variables 
-├── ec2/ # Terraform EC2 module 
-├── src/ # Java source code 
-└── target/ # Maven build output
 
+<pre>
+tools-integration/
+├── .gitlab-ci.yml           # GitLab CI/CD pipeline configuration
+├── Dockerfile               # Docker image build instructions
+├── README.md                # Project documentation
+├── ci_settings.xml          # Maven CI settings
+├── main.tf                  # Terraform configuration
+├── pom.xml                  # Maven build configuration
+├── variables.tf             # Terraform input variables
+├── ec2/                     # Terraform EC2 module
+│   ├── main.tf
+│   ├── variables.tf
+├── src/                     # Java source code
+│   └── main/java/...
+├── target/                  # Maven build output
+</pre>
 
 ---
 
