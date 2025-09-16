@@ -1,0 +1,11 @@
+stages:
+  - maven-build
+
+maven-comiple:
+    stage: maven-build
+    tags:
+      - ec2
+      - files
+      - tools
+    script:
+        -mvn clean package
