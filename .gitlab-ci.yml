@@ -44,13 +44,10 @@ docker-job:
       - ec2
       - files
       - tools
-    script:
-          - echo $PROJECT_ID
-          - echo $DOCKER_USERNAME
-          - echo $DOCKER_PASSWORD
-          - docker build -t sivahere/gitlab:$PROJECT_ID .
-          - echo "$DOCKER_PASSWORD" | docker login -u "$DOCKER_USERNAME" --password-stdin
-          - docker push sivahere/gitlab:$PROJECT_ID
+    script: 
+         - docker build .
+    after_script:
+        - docker images
 
 
  
