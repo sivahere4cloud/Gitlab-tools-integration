@@ -2,6 +2,7 @@ stages:
   - maven-build
   - maven-test
   - package-stage
+  - docker-build
 
 maven-comiple:
     stage: maven-build
