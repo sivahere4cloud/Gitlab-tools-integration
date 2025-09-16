@@ -4,7 +4,9 @@ stages:
   - package-stage
   - docker-build-stage
   - gitlab-build-push-stage
-maven-comiple:
+  - aws-stage
+
+.maven-comiple:
     stage: maven-build
     tags:
       - ec2
@@ -15,7 +17,7 @@ maven-comiple:
     artifacts:
      paths:
       - target/my-webapp.war
-maven-test-job:
+.maven-test-job:
     stage: maven-test
     tags:
       - ec2
@@ -52,7 +54,7 @@ maven-test-job:
              - docker build -t sivahere/gitlab:$PROJECT_ID .
              - docker push sivahere/gitlab:$PROJECT_ID
 
-gitlab-job:
+.gitlab-job:
     stage: gitlab-build-push-stage
     tags:
       - ec2
@@ -62,7 +64,19 @@ gitlab-job:
       - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD registry.gitlab.com
       - docker build -t registry.gitlab.com/tools-integration-group/tools-integration .
       - docker push registry.gitlab.com/tools-integration-group/tools-integration
-      
+aws-stage-job:
+    stage: aws-stage+
+    tags:
+      - ec2
+      - files
+      - tools
+    before_script:
+        - aws configure set aws_access_key_id $AWS_ACCESS_KEY_ID
+        - aws configure set aws_secret_access_key $AWS_SECRET_ACCESS_KEY
+        - aws configure set region $AWS_DEFAULT_REGION
+    script: 
+        - aws s3 ls
+
 
 
  
