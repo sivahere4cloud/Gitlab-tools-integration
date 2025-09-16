@@ -1,6 +1,7 @@
 stages:
   - maven-build
   - maven-test
+  - package-stage
 
 maven-comiple:
     stage: maven-build
@@ -27,5 +28,16 @@ maven-test-job:
       when: on_success
       access: all
       expire_in: 30 days
+
+maven-pack-job:
+    stage: package-stage
+    tags:
+      - ec2
+      - files
+      - tools
+    script:
+          - mvn deploy -s ci_settings.xml
+
+
 
  
