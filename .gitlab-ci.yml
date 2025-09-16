@@ -12,6 +12,9 @@ maven-comiple:
       - tools
     script:
         - mvn clean package
+    artifacts:
+     paths:
+      - target/my-webapp.war
 maven-test-job:
     stage: maven-test
     tags:
