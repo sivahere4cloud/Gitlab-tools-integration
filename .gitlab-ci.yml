@@ -8,4 +8,4 @@ maven-comiple:
       - files
       - tools
     script:
-        -mvn clean package
+        - mvn clean package
