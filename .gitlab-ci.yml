@@ -9,14 +9,14 @@ stages:
   - sonarqube-check
   - sonarqube-vulnerability-report
   
-maven-comiple:
+.maven-comiple:
     stage: maven-build
     tags:
       - ec2
       - files
       - tools
     script:
-        - mvn clean package
+        - mvn build
     artifacts:
      paths:
       - target/my-webapp.war
@@ -67,7 +67,7 @@ maven-comiple:
       - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD registry.gitlab.com
       - docker build -t registry.gitlab.com/tools-integration-group/tools-integration .
       - docker push registry.gitlab.com/tools-integration-group/tools-integration
-aws-stage-job:
+.aws-stage-job:
     stage: aws-stage
     tags:
       - ec2
@@ -80,7 +80,7 @@ aws-stage-job:
     script: 
         - aws s3 ls
 
-aws-ecr-job:
+.aws-ecr-job:
     stage: aws-ecr-stage
     tags:
       - ec2
