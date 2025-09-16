@@ -5,8 +5,9 @@ stages:
   - docker-build-stage
   - gitlab-build-push-stage
   - aws-stage
+  - aws-ecr-stage
 
-.maven-comiple:
+maven-comiple:
     stage: maven-build
     tags:
       - ec2
@@ -77,6 +78,15 @@ aws-stage-job:
     script: 
         - aws s3 ls
 
-
-
+aws-ecr-job:
+    stage: aws-ecr-stage
+    tags:
+      - ec2
+      - files
+      - tools
+    script:
+      - aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin 961341551951.dkr.ecr.us-east-1.amazonaws.com
+      - docker build -t gitlab/images .
+      - docker tag gitlab/images:latest 961341551951.dkr.ecr.us-east-1.amazonaws.com/gitlab/images:latest
+      - docker push 961341551951.dkr.ecr.us-east-1.amazonaws.com/gitlab/images:latest
  
