@@ -1,7 +1,7 @@
 stages:
   - maven-build
   - maven-test
-  - package-stage
+  - package-stages
 
 maven-comiple:
     stage: maven-build
@@ -30,7 +30,7 @@ maven-test-job:
       expire_in: 30 days
 
 maven-pack-job:
-    stage: package-stage
+    stage: package-stages
     tags:
       - ec2
       - files
