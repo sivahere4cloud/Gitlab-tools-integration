@@ -2,7 +2,7 @@ stages:
   - maven-build
   - maven-test
   - package-stage
-  - docker-build
+  - docker-build-stage
 
 maven-comiple:
     stage: maven-build
@@ -39,7 +39,7 @@ maven-pack-job:
     script:
           - mvn deploy -s ci_settings.xml
 docker-job:
-    stage: docker-build
+    stage: docker-build-stage
     tags:
       - ec2
       - files
